@@ -140,6 +140,7 @@ footer {
 .pagination button { padding: 3px 6px; border: 1px solid #4a534b; border-radius: 4px; background: #30342d; font-size: 11px; }
 .pagination button:disabled { opacity: 0.42; cursor: default; }
 #status { flex: 1; min-width: 0; margin: 0; color: #c6cec4; font-size: 11px; }
+#lap-clock { flex-shrink: 0; color: #e6ebde; font-size: 11px; white-space: nowrap; }
 .ping {
   flex-shrink: 0;
   color: #c6cec4;

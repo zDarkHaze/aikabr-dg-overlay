@@ -38,6 +38,8 @@ O tráfego recebido é processado em memória. O overlay não injeta DLLs, não 
 
 O valor em gold é uma projeção de venda com os preços unitários do catálogo e as taxas de 0% e 10%. O painel não lê o saldo da carteira, preços ao vivo ou detalhes de leilão. A captura pode começar sem o saldo inicial de uma pilha, perder eventos ou encontrar uma versão diferente do protocolo. Nessas situações, confira os valores no jogo. Um total marcado como parcial usa os aumentos que o painel conseguiu observar.
 
+Ao usar **Sair do grupo** dentro da DG, a volta fecha quando o servidor confirma a saída. O relógio principal continua medindo a sessão, e o tempo da volta fica fixo no rodapé e no Histórico. Se a captura foi ativada no meio da DG, o painel avisa quando observa a saída sem ter registrado a entrada. Nesse caso, o tempo e a volta ficam fora da contagem.
+
 ## Riscos e responsabilidade
 
 Este é um projeto independente, sem afiliação ou aprovação oficial. Consulte as regras vigentes do servidor antes de usar. Ferramentas de terceiros podem gerar restrições de conta se seu uso contrariar essas regras, mesmo quando a leitura é passiva.

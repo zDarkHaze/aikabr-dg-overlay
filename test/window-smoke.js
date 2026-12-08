@@ -20,6 +20,7 @@ async function testWindow() {
     const get = id => document.getElementById(id);
     return {
       clock: get('timer').textContent, status: get('status').textContent, ping: get('ping').textContent,
+      lapClock: get('lap-clock').hidden ? null : get('lap-clock').textContent,
       leopold: get('leopold').textContent, taxed: get('taxed').textContent,
       sessions: get('session-count').textContent, rate: get('session-rate').textContent,
       historyHidden: get('history').hidden, page: get('history-page').textContent,
@@ -43,6 +44,7 @@ async function testWindow() {
   assert.equal(initial.activateHidden, false);
   assert.equal(initial.status, 'Captura desativada');
   assert.equal(initial.clock, '00:00:00');
+  assert.equal(initial.lapClock, null);
   assert.equal(initial.sessions, '0 DGs');
   assert.equal(initial.rate, '— DG/h');
   assert.equal(initial.historyHidden, true);
@@ -80,6 +82,7 @@ async function testWindow() {
   assert.equal(running.horizontalOverflow, false);
   assert.equal(running.status, 'DG em andamento · total parcial');
   assert.equal(running.ping, '314 ms');
+  assert.equal(running.lapClock, 'DG 12:32');
   await snapshot(process.env.AIKABR_OVERLAY_SMOKE_PNG);
 
   await click('history-toggle');
@@ -114,7 +117,23 @@ async function testWindow() {
   assert.match((await view()).clock, /^01:00:0[0-4]$/);
   assert.equal((await view()).leopold, running.leopold);
   win.webContents.send('overlay:state', {
-    ...active, status: 'game-closed', phase: 'finished',
+    ...active, phase: 'finished', startedAt: now - 182268, endedAt: now, elapsedMs: 182268,
+  });
+  await wait(80);
+  const left = await view();
+  assert.equal(left.status, 'DG encerrada · total parcial');
+  assert.equal(left.lapClock, 'DG 03:02');
+  assert.match(left.clock, /^01:00:0[0-4]$/);
+  win.webContents.send('overlay:state', {
+    ...active, phase: 'exit-observed', startedAt: null, endedAt: null, elapsedMs: 0,
+  });
+  await wait(80);
+  const lateExit = await view();
+  assert.equal(lateExit.status, 'Saída observada · entrada fora da captura');
+  assert.equal(lateExit.lapClock, null);
+  assert.equal(lateExit.sessions, '6 DGs');
+  win.webContents.send('overlay:state', {
+    ...active, status: 'game-closed', phase: 'finished', elapsedMs: 182268,
     bank: { ...active.bank, endedAt: now + 900000 },
   });
   await wait(80);

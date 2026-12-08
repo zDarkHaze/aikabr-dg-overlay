@@ -35,6 +35,12 @@ function leave(tracker, time) {
   tracker.accept(status, time + 15);
 }
 
+function observeZoneReset(tracker, time) {
+  const signal = packet(0x1031, 20);
+  signal.writeInt32LE(-1, 12);
+  tracker.accept(signal, time);
+}
+
 function stack(tracker, time, quantity, update = 1) {
   const inventory = packet(0x3c0e, 36);
   inventory[12] = update;
@@ -99,4 +105,27 @@ test('ignores slot moves and stores interrupted runs without adding to completed
   assert.equal(result.laps.length, 1);
   assert.equal(result.laps[0].outcome, 'interrupted');
   assert.equal(result.laps[0].leopoldGold, 8720);
+});
+
+test('reports an exit captured after attaching mid-dungeon without inventing a start or a lap', () => {
+  const tracker = createTracker(prices, cityTax);
+  tracker.restoreBank({ units: 3, leopoldGold: 26160, startedAt: firstEntry - 300000, endedRuns: 1 });
+  leave(tracker, firstEntry);
+  assert.equal(tracker.snapshot(firstEntry).phase, 'waiting');
+  observeZoneReset(tracker, firstEntry + 15);
+
+  const detected = tracker.snapshot(firstEntry + 1000);
+  assert.equal(detected.phase, 'exit-observed');
+  assert.equal(detected.startedAt, null);
+  assert.equal(detected.elapsedMs, 0);
+  assert.equal(detected.bank.endedAt, null);
+  assert.equal(detected.bank.endedRuns, 1);
+  assert.equal(detected.bank.leopoldGold, 26160);
+  assert.deepEqual(detected.bank.laps, []);
+
+  enter(tracker, firstEntry + 15000);
+  const next = tracker.snapshot(firstEntry + 16000);
+  assert.equal(next.phase, 'running');
+  assert.equal(next.bank.startedAt, firstEntry - 300000);
+  assert.equal(next.bank.leopoldGold, 26160);
 });

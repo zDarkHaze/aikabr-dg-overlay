@@ -3,7 +3,7 @@
 const TRANSITION_WINDOW_MS = 1200;
 const OPCODE = {
   memberState: 0x3026, dungeonState: 0x3034, acceptDungeon: 0x3055,
-  notice: 0x1884, inventorySlot: 0x3c0e,
+  notice: 0x1884, inventorySlot: 0x3c0e, zoneReset: 0x1031,
 };
 
 function bankFrom(saved) {
@@ -77,17 +77,26 @@ function createTracker(prices, cityTax = 10) {
     } else if (opcode === OPCODE.notice && packet.length === 144 &&
       packet.subarray(16).toString('latin1').includes('concordou em entrar na dungeon.')) {
       signals.notice = time;
+    } else if (opcode === OPCODE.zoneReset && packet.length === 20 &&
+      packet.readInt32LE(12) === -1 && packet.readUInt32LE(16) === 0) {
+      signals.zoneReset = time;
     } else {
       return false;
     }
 
+    const exitTime = latestGroup(signals.emptyGroup, signals.left);
     if (phase === 'running') {
-      const exitTime = latestGroup(signals.emptyGroup, signals.left);
       if (exitTime !== null && exitTime >= startedAt) {
         recordLap(exitTime, 'ended');
         return true;
       }
       return false;
+    }
+
+    if (phase === 'waiting' && latestGroup(signals.emptyGroup, signals.left, signals.zoneReset) !== null) {
+      phase = 'exit-observed';
+      signals = {};
+      return true;
     }
 
     const start = latestGroup(signals.group, signals.active, signals.accepted) ??

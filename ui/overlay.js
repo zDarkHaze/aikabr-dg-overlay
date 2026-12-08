@@ -1,7 +1,7 @@
 'use strict';
 
 const elements = Object.fromEntries(
-  ['timer', 'leopold', 'taxed', 'tax', 'status', 'activate', 'close', 'ping',
+  ['timer', 'leopold', 'taxed', 'tax', 'status', 'activate', 'close', 'ping', 'lap-clock',
     'session-count', 'session-rate', 'history-toggle', 'history', 'history-empty',
     'history-table', 'history-rows', 'history-pagination', 'history-newer',
     'history-older', 'history-page'].map(id => [id, document.getElementById(id)]),
@@ -33,6 +33,9 @@ function updateClock() {
   elements.timer.textContent = formatClock(sessionElapsed, true);
   elements['session-count'].textContent = numbers.format(count) + (count === 1 ? ' DG' : ' DGs');
   elements['session-rate'].textContent = (sessionElapsed > 0 ? rates.format(count * HOUR_MS / sessionElapsed) : '—') + ' DG/h';
+  const lapElapsed = state?.phase === 'running' ? now - state.startedAt : state?.elapsedMs;
+  elements['lap-clock'].hidden = state?.startedAt == null;
+  if (!elements['lap-clock'].hidden) elements['lap-clock'].textContent = 'DG ' + formatClock(lapElapsed ?? 0);
   const activeLap = document.getElementById('active-lap-time');
   if (activeLap && state.phase === 'running') activeLap.textContent = formatClock(now - state.startedAt);
   const ping = state?.ping;
@@ -53,6 +56,7 @@ function describe(status, phase, partial, sessionEnded) {
   };
   if (status !== 'connected') return connection[status] ?? 'Captura indisponível';
   if (phase === 'waiting') return 'Aguardando entrada na DG';
+  if (phase === 'exit-observed') return 'Saída observada · entrada fora da captura';
   if (phase === 'interrupted') return 'Conexão interrompida · total parcial';
   return (phase === 'running' ? 'DG em andamento' : 'DG encerrada') + (partial ? ' · total parcial' : '');
 }
