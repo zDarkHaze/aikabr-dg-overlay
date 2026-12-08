@@ -1,0 +1,56 @@
+{
+  "name": "aikabr-dg-overlay",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Painel de dungeon para AIKABR",
+  "author": "AIKABR DG Overlay",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zDarkHaze/aikabr-dg-overlay.git"
+  },
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:window": "electron test/window-smoke.js",
+    "stage": "powershell -NoProfile -File stage-runtime.ps1",
+    "start": "electron .",
+    "portable": "npm run stage && electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "44.4.5",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "local.aikabr.dg-overlay",
+    "productName": "AIKABR DG Overlay",
+    "artifactName": "AIKABR-DG-Overlay-${version}-win-x64.${ext}",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "window.js",
+      "capture.js",
+      "decoder.js",
+      "catalog.json",
+      "rtt.js",
+      "tracker.js",
+      "stream.js",
+      "ui/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "runtime/AIKABR-Capture-Helper.exe",
+        "to": "AIKABR-Capture-Helper.exe"
+      }
+    ],
+    "win": {
+      "target": "portable",
+      "signAndEditExecutable": false
+    },
+    "portable": {
+      "requestExecutionLevel": "user"
+    }
+  }
+}

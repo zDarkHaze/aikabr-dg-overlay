@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self';">
+    <title>AIKABR · DG</title>
+    <link rel="stylesheet" href="overlay.css">
+    <script src="overlay.js" defer></script>
+  </head>
+  <body>
+    <main class="panel" aria-label="Contador da dungeon">
+      <header class="grip" title="Arraste para mover o painel">
+        <div class="heading"><span class="dot" aria-hidden="true"></span><h1>Sessão</h1></div>
+        <button class="mode" type="button" id="history-toggle" aria-controls="history" aria-expanded="false">Histórico</button>
+        <time id="timer" aria-label="Tempo desde a primeira entrada na DG">00:00:00</time>
+        <button class="close" type="button" id="close" aria-label="Fechar o painel" title="Fechar o painel"></button>
+      </header>
+      <section class="session" aria-label="Sessão de dungeons">
+        <div class="session-metrics">
+          <span id="session-count" title="Número de DGs encerradas na sessão">0 DGs</span>
+          <span id="session-rate" title="DGs encerradas divididas pelo tempo desde a primeira entrada, incluindo os intervalos">— DG/h</span>
+        </div>
+      </section>
+      <dl class="values" aria-label="Valor estimado do loot em gold">
+        <div><dt>Leopold <small>0%</small></dt><dd id="leopold">—</dd></div>
+        <div><dt>Outra cidade <small id="tax">10%</small></dt><dd id="taxed">—</dd></div>
+      </dl>
+      <section id="history" class="history" aria-labelledby="history-heading" hidden>
+        <div class="history-heading"><h2 id="history-heading">Histórico de DGs</h2><span>Venda estimada</span></div>
+        <p id="history-empty">As voltas aparecem quando o painel detectar uma DG.</p>
+        <table id="history-table" aria-label="Tempo e valor de venda estimado por dungeon" hidden>
+          <thead><tr>
+            <th scope="col">Volta</th><th scope="col">Tempo</th>
+            <th scope="col">Leopold</th><th scope="col">Cidade 10%</th>
+          </tr></thead>
+          <tbody id="history-rows"></tbody>
+        </table>
+        <nav id="history-pagination" class="pagination" aria-label="Páginas do histórico" hidden>
+          <button type="button" id="history-newer">Mais recentes</button>
+          <span id="history-page" aria-live="polite"></span>
+          <button type="button" id="history-older">Mais antigas</button>
+        </nav>
+      </section>
+      <footer>
+        <p id="status" role="status">Captura desativada</p>
+        <span class="ping" title="Latência TCP estimada pelas confirmações do servidor">Ping <b id="ping">—</b></span>
+        <button type="button" id="activate">Ativar captura</button>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+{
+  "cityTax": 10,
+  "items": [
+    {
+      "id": 4801,
+      "name": "Couro cristalino pesado",
+      "gold": 8720
+    },
+    {
+      "id": 5322,
+      "name": "Vaizan grande",
+      "gold": 3130
+    },
+    {
+      "id": 4651,
+      "name": "Lingote de eletropo",
+      "gold": 34452
+    },
+    {
+      "id": 4802,
+      "name": "Couro cristalino rígido",
+      "gold": 20640
+    },
+    {
+      "id": 4952,
+      "name": "Tecido de escócia",
+      "gold": 7768
+    },
+    {
+      "id": 4564,
+      "name": "Kaize B",
+      "gold": 13750
+    },
+    {
+      "id": 4544,
+      "name": "Rira B",
+      "gold": 55000
+    },
+    {
+      "id": 4545,
+      "name": "Rira A",
+      "gold": 77500
+    },
+    {
+      "id": 4565,
+      "name": "Kaize A",
+      "gold": 19380
+    }
+  ]
+}
